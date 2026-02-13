@@ -1,0 +1,324 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User – Raise Complaint</title>
+
+    <style>
+        *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family:"Poppins","Segoe UI",sans-serif;
+        }
+
+
+        body{
+          min-height:100vh;
+          background:linear-gradient(135deg,#eef2ff,#f8f9ff);
+          padding-top:70px;
+        }
+
+
+        header{
+          position:fixed;
+          top:0;
+          left:0;
+          width:100%;
+          height:70px;
+          background:linear-gradient(135deg,#0b5ed7,#084298);
+          color:#fff;
+          display:flex;
+          justify-content:flex-end;
+          align-items:center;
+          padding:0 40px;
+          box-shadow:0 4px 15px rgba(0,0,0,0.2);
+          z-index:100;
+        }
+
+        .header-actions{
+          display:flex;
+          gap:25px;
+          align-items:center;
+        }
+
+        .header-actions a{
+          color:#fff;
+          text-decoration:none;
+          font-size:14px;
+        }
+
+        .logout-btn{
+          background:#ff4d4f;
+          border:none;
+          padding:8px 18px;
+          border-radius:20px;
+          color:#fff;
+          font-weight:600;
+          cursor:pointer;
+        }
+
+
+        main{
+          width:100%;
+          padding:30px 40px;
+        }
+
+        .box{
+          width:100%;
+          background:#fff;
+          border-radius:12px;
+          padding:40px 50px;
+          box-shadow:0 15px 40px rgba(0,0,0,.1);
+        }
+
+        .box h2{
+          text-align:center;
+          margin-bottom:35px;
+          color:#0b5ed7;
+          font-size:26px;
+        }
+
+        .section{
+          margin-bottom:40px;
+        }
+
+        .section-title{
+          background:#eef3ff;
+          padding:14px 18px;
+          font-weight:600;
+          color:#0b5ed7;
+          border-radius:6px;
+          margin-bottom:20px;
+          font-size:15px;
+        }
+
+        .form-grid{
+          display:grid;
+          grid-template-columns:repeat(3,1fr);
+          gap:25px;
+        }
+
+        label{
+          font-size:13px;
+          margin-bottom:6px;
+          display:block;
+          color:#333;
+        }
+
+        input,select,textarea{
+          width:100%;
+          padding:14px;
+          border-radius:8px;
+          border:1px solid #ccc;
+          font-size:14px;
+        }
+
+        input:focus,select:focus,textarea:focus{
+          outline:none;
+          border-color:#0b5ed7;
+          box-shadow:0 0 0 2px rgba(11,94,215,.15);
+        }
+
+        textarea{
+          min-height:150px;
+          resize:none;
+        }
+
+        /* ===== WORD COUNT ===== */
+        #wordCount{
+          text-align:right;
+          font-size:12px;
+          color:#666;
+          margin-top:6px;
+        }
+
+
+        button[type="submit"]{
+          width:100%;
+          padding:16px;
+          border-radius:30px;
+          background:linear-gradient(135deg,#0b5ed7,#084298);
+          color:#fff;
+          border:none;
+          font-size:16px;
+          font-weight:600;
+          cursor:pointer;
+        }
+
+        button:disabled{
+          background:#bdbdbd;
+          cursor:not-allowed;
+        }
+
+        .footer-links{
+          text-align:center;
+          margin-top:25px;
+        }
+
+        .footer-links a{
+          color:#0b5ed7;
+          font-size:15px;
+          text-decoration:none;
+        }
+
+        @media(max-width:900px){
+          .form-grid{
+            grid-template-columns:1fr 1fr;
+          }
+        }
+
+        @media(max-width:600px){
+          main{
+            padding:20px;
+          }
+          .form-grid{
+            grid-template-columns:1fr;
+          }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <div class="header-actions">
+        <a href="profile.html">My Profile</a>
+        <button class="logout-btn" onclick="logout()">Logout</button>
+    </div>
+</header>
+
+<main>
+    <form id="complaintForm" class="box">
+
+        <h2>Complaint Registration Form</h2>
+
+        <div class="section">
+            <div class="section-title">Personal Details</div>
+            <div class="form-grid">
+                <div>
+                    <label>Applicant Name</label>
+                    <input type="text" id="name" required>
+                </div>
+                <div>
+                    <label>Department</label>
+                    <select id="department" required>
+                        <option value="">Select</option>
+                        <option>IT</option>
+                        <option>Administration</option>
+                        <option>Maintenance</option>
+                    </select>
+                </div>
+            </div>
+        </div>
+
+        <div class="section">
+            <div class="section-title">Complaint Details</div>
+            <div class="form-grid">
+                <div>
+                    <label>Category</label>
+                    <select id="category" required>
+                        <option value="">Select</option>
+                        <option>Software</option>
+                        <option>Hardware</option>
+                        <option>Maintenance</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Priority</label>
+                    <select id="priority" required>
+                        <option value="">Select</option>
+                        <option>Low</option>
+                        <option>Medium</option>
+                        <option>High</option>
+                    </select>
+                </div>
+                <div>
+                    <label>Location</label>
+                    <select id="location" required>
+                        <option value="">Select</option>
+                        <option>Head Office</option>
+                        <option>Branch 1</option>
+                        <option>Branch 2</option>
+                    </select>
+                </div>
+            </div>
+
+            <label style="margin-top:20px">Complaint Description</label>
+            <textarea id="issue" required></textarea>
+            <p id="wordCount">0 words</p>
+        </div>
+
+        <button type="submit" disabled>Submit Application</button>
+
+        <div class="footer-links">
+            <a href="status.html">Check Complaint Status</a>
+        </div>
+
+    </form>
+</main>
+
+<script>
+    const nameInput=document.getElementById("name");
+    const department=document.getElementById("department");
+    const category=document.getElementById("category");
+    const priority=document.getElementById("priority");
+    const locationInput=document.getElementById("location");
+    const issue=document.getElementById("issue");
+    const submitBtn=document.querySelector("button[type='submit']");
+    const wordCount=document.getElementById("wordCount");
+
+    function toggleSubmit(){
+     submitBtn.disabled=!(
+      nameInput.value &&
+      department.value &&
+      category.value &&
+      priority.value &&
+      locationInput.value &&
+      issue.value.trim()
+     );
+    }
+
+    document.querySelectorAll("input,select,textarea")
+    .forEach(el=>el.addEventListener("input",toggleSubmit));
+
+    issue.addEventListener("input",()=>{
+     const words=issue.value.trim().split(/\s+/).filter(Boolean).length;
+     wordCount.textContent=words+" words";
+    });
+
+    function logout(){
+     localStorage.removeItem("loggedInUser");
+     window.location.href="index.html";
+    }
+
+    document.getElementById("complaintForm").onsubmit=function(e){
+     e.preventDefault();
+     const user=JSON.parse(localStorage.getItem("loggedInUser"));
+
+     fetch("http://localhost:9090/api/complaints/add",{
+      method:"POST",
+      headers:{ "Content-Type":"application/json" },
+      body:JSON.stringify({
+        name:nameInput.value,
+        email:user.email,
+        department:department.value,
+        category:category.value,
+        priority:priority.value,
+        location:locationInput.value,
+        issue:issue.value
+      })
+     })
+     .then(res=>res.json())
+     .then(data=>{
+      alert("Complaint Registered Successfully\nID: "+data.id);
+      this.reset();
+      submitBtn.disabled=true;
+      wordCount.textContent="0 words";
+     });
+    };
+</script>
+
+</body>
+</html>

@@ -1,0 +1,654 @@
+<!--<!DOCTYPE html>-->
+<!--<html lang="en">-->
+<!--<head>-->
+<!--    <meta charset="UTF-8">-->
+<!--    <title>Register – Smart Complaint System</title>-->
+
+<!--    <style>-->
+<!--        *{-->
+<!--          margin:0;-->
+<!--          padding:0;-->
+<!--          box-sizing:border-box;-->
+<!--          font-family:"Poppins","Segoe UI",sans-serif;-->
+<!--        }-->
+
+<!--        /* ===== BODY ===== */-->
+<!--        body{-->
+<!--          min-height:100vh;-->
+<!--          background:-->
+<!--            linear-gradient(135deg,rgba(0,0,0,.75),rgba(0,0,0,.85)),-->
+<!--            url("https://images.unsplash.com/photo-1521737604893-d14cc237f11d");-->
+<!--          background-size:cover;-->
+<!--          background-position:center;-->
+<!--        }-->
+
+<!--        /* ===== HEADER ===== */-->
+<!--      header{-->
+<!--  position:fixed;-->
+<!--  top:0;-->
+<!--  left:0;-->
+<!--  width:100%;-->
+<!--  height:70px;-->
+<!--  padding:0 40px;-->
+<!--  display:flex;-->
+<!--  justify-content:space-between;-->
+<!--  align-items:center;-->
+<!--  background:rgba(0,0,0,.6);-->
+<!--  backdrop-filter:blur(12px);-->
+<!--  z-index:1000;-->
+<!--}-->
+
+<!--/* RIGHT NAV */-->
+<!--.nav-buttons{-->
+<!--  display:flex;-->
+<!--  gap:15px;-->
+<!--}-->
+
+<!--/* COMMON BUTTON */-->
+<!--.btn{-->
+<!--  padding:10px 22px;-->
+<!--  border-radius:25px;-->
+<!--  font-weight:600;-->
+<!--  text-decoration:none;-->
+<!--  transition:.3s;-->
+<!--  font-size:14px;-->
+<!--}-->
+
+<!--/* OUTLINE BUTTON */-->
+<!--.btn.outline{-->
+<!--  color:#fff;-->
+<!--  border:1px solid #1d9bf0;-->
+<!--}-->
+
+<!--.btn.outline:hover{-->
+<!--  background:#1d9bf0;-->
+<!--}-->
+
+<!--/* SOLID BUTTON */-->
+<!--.btn.solid{-->
+<!--  background:linear-gradient(135deg,#1d9bf0,#0f4c75);-->
+<!--  color:#fff;-->
+<!--}-->
+
+<!--.btn.solid:hover{-->
+<!--  transform:translateY(-2px);-->
+<!--  box-shadow:0 8px 20px rgba(29,155,240,.6);-->
+<!--}-->
+
+
+<!--        /* ===== MAIN ===== */-->
+<!--        .container{-->
+<!--          width:100%;-->
+<!--          max-width:1100px;-->
+<!--          margin:120px auto 0;-->
+<!--          padding:40px;-->
+<!--          text-align:center;-->
+<!--        }-->
+
+<!--        /* ===== TITLES ===== */-->
+<!--        h1{-->
+<!--          color:#fff;-->
+<!--          font-size:36px;-->
+<!--        }-->
+
+<!--        .sub{-->
+<!--          color:#cce7ff;-->
+<!--          font-size:14px;-->
+<!--          margin-top:6px;-->
+<!--        }-->
+
+<!--        /* ===== ROLE SELECTION ===== */-->
+<!--        .roles{-->
+<!--          display:flex;-->
+<!--          justify-content:center;-->
+<!--          gap:30px;-->
+<!--          margin-top:60px;-->
+<!--        }-->
+
+<!--        .role-card{-->
+<!--          width:260px;-->
+<!--          padding:35px 20px;-->
+<!--          border-radius:18px;-->
+<!--          background:rgba(255,255,255,.15);-->
+<!--          backdrop-filter:blur(15px);-->
+<!--          color:#fff;-->
+<!--          cursor:pointer;-->
+<!--          transition:.3s;-->
+<!--        }-->
+
+<!--        .role-card:hover{-->
+<!--          transform:translateY(-10px);-->
+<!--          box-shadow:0 25px 45px rgba(0,0,0,.6);-->
+<!--        }-->
+
+<!--        .icon{-->
+<!--          font-size:42px;-->
+<!--        }-->
+
+<!--        .role-card h2{-->
+<!--          margin-top:15px;-->
+<!--          font-size:22px;-->
+<!--        }-->
+
+<!--        /* ===== FORM ===== */-->
+<!--        form{-->
+<!--          display:none;-->
+<!--          max-width:420px;-->
+<!--          margin:60px auto 0;-->
+<!--          padding:40px 35px;-->
+<!--          border-radius:20px;-->
+<!--          background:rgba(255,255,255,.18);-->
+<!--          backdrop-filter:blur(18px);-->
+<!--          animation:fadeUp .8s ease;-->
+<!--        }-->
+
+<!--        @keyframes fadeUp{-->
+<!--          from{opacity:0;transform:translateY(40px);}-->
+<!--          to{opacity:1;transform:translateY(0);}-->
+<!--        }-->
+
+<!--        input,select{-->
+<!--          width:100%;-->
+<!--          padding:14px;-->
+<!--          margin:12px 0;-->
+<!--          border:none;-->
+<!--          border-radius:12px;-->
+<!--          font-size:15px;-->
+<!--        }-->
+
+<!--        select{-->
+<!--          background:#eaeaea;-->
+<!--        }-->
+
+<!--        button{-->
+<!--          width:100%;-->
+<!--          padding:15px;-->
+<!--          margin-top:18px;-->
+<!--          border:none;-->
+<!--          border-radius:14px;-->
+<!--          background:linear-gradient(135deg,#1d9bf0,#0f4c75);-->
+<!--          color:#fff;-->
+<!--          font-size:16px;-->
+<!--          font-weight:600;-->
+<!--          cursor:pointer;-->
+<!--        }-->
+
+<!--        .back{-->
+<!--          margin-top:18px;-->
+<!--          color:#ddd;-->
+<!--          cursor:pointer;-->
+<!--          font-size:14px;-->
+<!--        }-->
+
+<!--        /* ===== RESPONSIVE ===== */-->
+<!--        @media(max-width:850px){-->
+<!--          .roles{flex-direction:column;align-items:center;}-->
+<!--          .tagline{display:none;}-->
+<!--        }-->
+
+<!--        .logo{-->
+<!--  color:#fff;-->
+<!--  font-size:22px;-->
+<!--  font-weight:700;-->
+<!--}-->
+
+<!--.logo span{-->
+<!--  color:#1d9bf0;-->
+<!--}-->
+
+<!--.tagline{-->
+<!--  color:#cce7ff;-->
+<!--  font-size:14px;-->
+<!--  letter-spacing:1px;-->
+<!--}-->
+
+<!--    </style>-->
+<!--</head>-->
+
+<!--<body>-->
+
+<!--&lt;!&ndash; ===== HEADER ===== &ndash;&gt;-->
+<!--<header>-->
+<!--    <div class="logo">Fixoro<span>.</span></div>-->
+
+<!--    <div class="tagline">Smart Complaint Management System</div>-->
+
+<!--    <nav class="nav-buttons">-->
+<!--        <a href="main.html" class="btn outline">Home</a>-->
+<!--        <a href="login.html" class="btn solid">Login</a>-->
+<!--    </nav>-->
+<!--</header>-->
+
+<!--&lt;!&ndash; ===== MAIN ===== &ndash;&gt;-->
+<!--<div class="container">-->
+
+<!--    <h1>Create Account</h1>-->
+<!--    <div class="sub">Select your role to continue</div>-->
+
+
+<!--    &lt;!&ndash; ROLE SELECTION &ndash;&gt;-->
+<!--    <div class="roles" id="roleSection">-->
+<!--        <div class="role-card" onclick="openForm('admin')">-->
+<!--            <div class="icon">🛡️</div>-->
+<!--            <h2>Admin</h2>-->
+<!--        </div>-->
+
+<!--        <div class="role-card" onclick="openForm('staff')">-->
+<!--            <div class="icon">🧑‍💼</div>-->
+<!--            <h2>Staff</h2>-->
+<!--        </div>-->
+
+<!--        <div class="role-card" onclick="openForm('user')">-->
+<!--            <div class="icon">👤</div>-->
+<!--            <h2>User</h2>-->
+<!--        </div>-->
+<!--    </div>-->
+
+<!--    &lt;!&ndash; REGISTER FORM &ndash;&gt;-->
+<!--    <form id="registerForm" onsubmit="event.preventDefault(); register();">-->
+<!--        <input type="text" id="name" placeholder="Full Name" required>-->
+<!--        <input type="email" id="email" placeholder="Email Address" required>-->
+<!--        <input type="password" id="password" placeholder="Password" required>-->
+<!--        <input type="password" id="repassword" placeholder="Re-enter Password" required>-->
+
+<!--        <select id="role" disabled>-->
+<!--            <option value="">Role</option>-->
+<!--            <option value="admin">Admin</option>-->
+<!--            <option value="staff">Staff</option>-->
+<!--            <option value="user">User</option>-->
+<!--        </select>-->
+
+<!--        <button>Create Account</button>-->
+
+<!--        <div class="back" onclick="goBack()">← Change Role</div>-->
+<!--        <div class="bottom-text"> Already have an account? <a href="login.html">Sign In Here</a> </div>-->
+<!--    </form>-->
+
+
+<!--</div>-->
+
+<!--<script>-->
+<!--    function openForm(role){-->
+<!--      document.getElementById("roleSection").style.display="none";-->
+<!--      document.getElementById("registerForm").style.display="block";-->
+<!--      document.getElementById("role").value=role;-->
+<!--    }-->
+
+<!--    function goBack(){-->
+<!--      document.getElementById("registerForm").style.display="none";-->
+<!--      document.getElementById("roleSection").style.display="flex";-->
+<!--    }-->
+
+<!--    function register(){-->
+<!--      const p=document.getElementById("password").value;-->
+<!--      const rp=document.getElementById("repassword").value;-->
+<!--      if(p!==rp){-->
+<!--        alert("Passwords do not match!");-->
+<!--        return;-->
+<!--      }-->
+<!--      alert("Registration successful! Please login.");-->
+<!--      window.location.href="login.html";-->
+<!--    }-->
+<!--</script>-->
+
+<!--</body>-->
+<!--</html>-->
+
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Register / Login – Smart Complaint System</title>
+    <style>
+        *{margin:0; padding:0; box-sizing:border-box; font-family:"Poppins","Segoe UI",sans-serif;}
+
+        body{
+            min-height:100vh;
+            background: linear-gradient(135deg, rgba(255,255,255,0.2), rgba(255,255,255,0.2)),
+                        url("https://images.unsplash.com/photo-1508780709619-79562169bc64?auto=format&fit=crop&w=1400&q=80");
+            background-size:cover;
+            background-position:center;
+            display:flex;
+            justify-content:center;
+            align-items:center;
+            padding:0 20px;
+        }
+
+        .auth-card{
+            width:900px;
+            max-width:100%;
+            display:flex;
+            border-radius:18px;
+            overflow:hidden;
+            background:rgba(255,255,255,0.1);
+            backdrop-filter:blur(18px);
+            box-shadow:0 25px 50px rgba(0,0,0,.5);
+            flex-direction:row;
+            transition: all 0.3s ease;
+        }
+
+        .left-panel{
+            width:45%;
+            background: rgba(255, 255, 255, 0.15);
+            backdrop-filter: blur(12px);
+            padding:50px 40px;
+            display:flex;
+            flex-direction:column;
+            justify-content:center;
+            color:#fff;
+            border-right: 1px solid rgba(255,255,255,0.1);
+        }
+        .left-panel h2{ font-size:32px; margin-bottom:15px; }
+        .left-panel p{ color:#cbd5e1; line-height:1.6; font-size:14px; }
+
+        .right-panel{ width:55%; padding:45px 40px; }
+
+        form{
+            display:none;
+            max-width:100%;
+            margin-top:0;
+            padding: 30px 25px;
+            border-radius: 18px;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(15px);
+            box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+            animation: fadeUp 0.8s ease;
+        }
+
+        form input, form select{
+            width:100%;
+            padding:14px;
+            margin:12px 0;
+            border:none;
+            border-radius:12px;
+            font-size:15px;
+        }
+
+        form button{
+            width:100%;
+            padding:15px;
+            margin-top:12px;
+            border:none;
+            border-radius:14px;
+            background: linear-gradient(135deg,#1d9bf0,#0f4c75);
+            color:#fff;
+            font-weight:600;
+            cursor:pointer;
+            transition: all 0.3s ease;
+        }
+
+        form button:hover{
+            transform: translateY(-2px);
+            box-shadow: 0 10px 25px rgba(29,155,240,0.5);
+        }
+
+        .role-section{
+            display:flex;
+            justify-content:center;
+            gap:20px;
+            margin-top:20px;
+        }
+
+        .role-card{
+            flex:1;
+            padding:25px;
+            text-align:center;
+            border-radius:16px;
+            font-weight:600;
+            cursor:pointer;
+            transition: all 0.3s ease;
+            color:#fff;
+            background: rgba(255,255,255,0.15);
+            backdrop-filter: blur(12px);
+            box-shadow: 0 8px 20px rgba(0,0,0,0.2);
+        }
+
+        .role-card.admin{ background: linear-gradient(135deg, #f87171, #dc2626); }
+        .role-card.staff{ background: linear-gradient(135deg, #fbbf24, #f59e0b); }
+        .role-card.user{ background: linear-gradient(135deg, #60a5fa, #2563eb); }
+
+        .role-card:hover{
+            transform: translateY(-8px) scale(1.05);
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        }
+
+        /* Bold and stylish Back and bottom text */
+        .back{
+            text-align: center;
+            margin-top: 12px;
+            cursor: pointer;
+            color: #38bdf8;
+            font-size: 15px;
+            font-weight: 700; /* bold */
+<!--            text-shadow: 0 1px 3px rgba(0,0,0,0.5);-->
+            transition: all 0.3s ease;
+        }
+        .back:hover{
+            color:#0ea5e9;
+<!--            text-shadow: 0 2px 6px rgba(0,0,0,0.6);-->
+        }
+
+        .bottom-text{
+            text-align: center;
+            font-size: 14px;
+            margin-top: 10px;
+            color: black;
+            font-weight: 700; /* bold */
+<!--            text-shadow: 0 1px 2px rgba(0,0,0,0.5);-->
+        }
+        .bottom-text a{
+            color: #38bdf8;
+            cursor: pointer;
+            text-decoration: none;
+            font-weight: 700; /* bold */
+            transition: all 0.3s ease;
+        }
+        .bottom-text a:hover{
+            color:#0ea5e9;
+<!--            text-shadow:0 1px 3px rgba(0,0,0,0.5);-->
+        }
+
+        @media(max-width:850px){
+            .auth-card{ flex-direction:column; }
+            .left-panel,.right-panel{ width:100%; border-right:none; border-bottom:1px solid rgba(255,255,255,0.1);}
+            .role-section{ flex-direction:column; }
+        }
+
+        @keyframes fadeUp{
+            from{opacity:0; transform:translateY(20px);}
+            to{opacity:1; transform:translateY(0);}
+        }
+
+
+        /* ===== HEADER STYLING ===== */
+header {
+    width: 100%;
+    padding: 20px 50px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: fixed; /* sticky header */
+    top: 0;
+    left: 0;
+    z-index: 100;
+    background: black;
+    backdrop-filter: blur(15px);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    border-bottom: 1px solid rgba(255,255,255,0.2);
+    transition: all 0.3s ease;
+}
+
+header .tagline {
+    font-size: 20px;
+    font-weight: 700;
+    color: #fff;
+    text-shadow: 0 1px 3px rgba(0,0,0,0.5);
+}
+
+header .nav-buttons a.btn {
+    padding: 10px 20px;
+    margin-left: 15px;
+    border-radius: 12px;
+    font-weight: 600;
+    text-decoration: none;
+    transition: all 0.3s ease;
+}
+
+header .nav-buttons a.btn.outline {
+    background: transparent;
+    border: 2px solid #38bdf8;
+    color: #38bdf8;
+}
+
+header .nav-buttons a.btn.outline:hover {
+    background: #38bdf8;
+    color: #fff;
+    box-shadow: 0 6px 20px rgba(56,189,248,0.4);
+}
+
+/* Responsive header */
+@media (max-width: 768px) {
+    header {
+        flex-direction: column;
+        padding: 15px 25px;
+        gap: 10px;
+    }
+    header .nav-buttons a.btn {
+        margin-left: 0;
+    }
+}
+    </style>
+</head>
+<body>
+<header>
+
+
+    <div class="tagline"></div>
+
+    <nav class="nav-buttons">
+        <a href="main.html" class="btn outline">Home</a>
+
+    </nav>
+</header>
+
+<div class="auth-card">
+    <div class="left-panel">
+        <h2 id="leftTitle">Join Us Today!</h2>
+        <p id="leftText">Create your account to start managing complaints efficiently and transparently.</p>
+    </div>
+
+    <div class="right-panel">
+        <!-- ROLE SELECTION -->
+        <div id="roleSelection" class="role-section">
+            <div class="role-card admin" onclick="openRegister('admin')">Admin</div>
+            <div class="role-card staff" onclick="openRegister('staff')">Staff</div>
+            <div class="role-card user" onclick="openRegister('user')">User</div>
+        </div>
+
+        <!-- REGISTER FORM -->
+        <form id="registerForm" onsubmit="event.preventDefault(); registerUser();">
+            <input type="text" id="regName" placeholder="Full Name" required>
+            <input type="email" id="regEmail" placeholder="Email" required>
+            <input type="password" id="regPassword" placeholder="Password" required>
+            <input type="password" id="regConfirm" placeholder="Confirm Password" required>
+            <input type="hidden" id="regRole">
+            <button type="submit">Create Account</button>
+            <div class="back" onclick="goBack()">← Back to role selection</div>
+            <div class="bottom-text">
+                Already have an account? <a onclick="openLoginForm()">Sign In Here</a>
+            </div>
+        </form>
+
+        <!-- LOGIN FORM -->
+        <form id="loginForm" onsubmit="event.preventDefault(); loginUser();">
+            <input type="text" id="loginName" placeholder="Username" required>
+            <input type="password" id="loginPassword" placeholder="Password" required>
+            <input type="hidden" id="loginRole">
+            <button type="submit">Login</button>
+            <div class="back" onclick="backToRegister()">← Back to Register</div>
+        </form>
+    </div>
+</div>
+
+<script>
+    let selectedRole="";
+
+    function openRegister(role){
+        selectedRole = role;
+        document.getElementById("roleSelection").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+        document.getElementById("regRole").value = role;
+        document.getElementById("leftTitle").innerText = "Register as "+role.charAt(0).toUpperCase()+role.slice(1);
+        document.getElementById("leftText").innerText = "Fill in your details to create your "+role+" account.";
+    }
+
+    function goBack(){
+        document.getElementById("registerForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("roleSelection").style.display = "flex";
+        document.getElementById("leftTitle").innerText = "Join Us Today!";
+        document.getElementById("leftText").innerText = "Create your account to start managing complaints efficiently and transparently.";
+    }
+
+    function openLoginForm(){
+        document.getElementById("registerForm").style.display = "none";
+        document.getElementById("loginForm").style.display = "block";
+        document.getElementById("loginRole").value = selectedRole;
+        document.getElementById("leftTitle").innerText = "Welcome Back!";
+        document.getElementById("leftText").innerText = "Sign in to your account to continue.";
+    }
+
+    function backToRegister(){
+        document.getElementById("loginForm").style.display = "none";
+        document.getElementById("registerForm").style.display = "block";
+        document.getElementById("leftTitle").innerText = "Register as "+selectedRole.charAt(0).toUpperCase()+selectedRole.slice(1);
+        document.getElementById("leftText").innerText = "Fill in your details to create your "+selectedRole+" account.";
+    }
+
+    // Backend-connected register/login
+    function registerUser(){
+        const pw = document.getElementById("regPassword").value;
+        const cpw = document.getElementById("regConfirm").value;
+        const name = document.getElementById("regName").value.trim();
+        const email = document.getElementById("regEmail").value.trim();
+        const role = document.getElementById("regRole").value;
+
+        if(pw!==cpw){ alert("Passwords do not match!"); return; }
+
+        fetch("http://localhost:9090/api/users/register", {
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({name,email,password:pw,role})
+        })
+        .then(res => { if(!res.ok) throw new Error("Registration failed"); return res.json(); })
+        .then(data => { alert("Account created successfully! Please login."); openLoginForm(); })
+        .catch(err => alert(err.message));
+    }
+
+    function loginUser(){
+        const name = document.getElementById("loginName").value.trim();
+        const password = document.getElementById("loginPassword").value.trim();
+        const role = document.getElementById("loginRole").value;
+
+        if(!name||!password){ alert("Please fill all fields"); return; }
+
+        fetch("http://localhost:9090/api/users/login",{
+            method:"POST",
+            headers:{"Content-Type":"application/json"},
+            body: JSON.stringify({name,password,role})
+        })
+        .then(res => { if(!res.ok) throw new Error("Invalid credentials"); return res.json(); })
+        .then(user => {
+            localStorage.setItem("loggedInUser",JSON.stringify(user));
+            if(user.role==="admin") location.href="admin.html";
+            else if(user.role==="staff") location.href="staff.html";
+            else location.href="complaint.html";
+        })
+        .catch(err => alert(err.message));
+    }
+</script>
+
+</body>
+</html>

@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>User Profile</title>
+    <style>
+        /* ===== RESET ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Tahoma, sans-serif;
+  }
+
+  /* ===== FULL SCREEN ANIMATED BACKGROUND ===== */
+  html, body {
+    width: 100%;
+    height: 100%;
+  }
+
+  body {
+    background: linear-gradient(
+      -45deg,
+      #0f2027,
+      #203a43,
+      #2c5364,
+      #1b6ca8
+    );
+    background-size: 400% 400%;
+    animation: gradientMove 12s ease infinite;
+
+    display: flex;
+    justify-content: center;
+    align-items: center;
+
+    overflow: hidden;
+  }
+
+  /* Background animation */
+  @keyframes gradientMove {
+    0% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+    100% { background-position: 0% 50%; }
+  }
+
+  /* ===== PROFILE CARD ===== */
+  .box {
+    width: 100%;
+    max-width: 380px;
+    padding: 32px;
+    border-radius: 18px;
+
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+
+    border: 1px solid rgba(255,255,255,0.25);
+    box-shadow: 0 25px 45px rgba(0,0,0,0.35);
+
+    animation: fadeUp 0.7s ease;
+  }
+
+  /* Card animation */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(40px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== HEADING ===== */
+  .box h2 {
+    text-align: center;
+    color: #ffffff;
+    margin-bottom: 22px;
+    letter-spacing: 1px;
+  }
+
+  /* ===== INPUTS ===== */
+  input {
+    width: 100%;
+    padding: 12px 14px;
+    margin-bottom: 14px;
+    border-radius: 10px;
+    border: none;
+    font-size: 14px;
+    background: rgba(255,255,255,0.92);
+    transition: 0.3s;
+  }
+
+  input:focus {
+    outline: none;
+    box-shadow: 0 0 0 2px rgba(0,198,255,0.7);
+  }
+
+  /* ===== BUTTONS ===== */
+  button {
+    width: 100%;
+    padding: 12px;
+    border-radius: 12px;
+    border: none;
+    font-size: 15px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.35s;
+    margin-top: 8px;
+  }
+
+  /* Update button */
+  button:first-of-type {
+    background: linear-gradient(135deg, #00c6ff, #0072ff);
+    color: #fff;
+  }
+
+  button:first-of-type:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+
+  /* Logout button */
+  button:last-of-type {
+    background: rgba(230,57,70,0.95);
+    color: #fff;
+  }
+
+  button:last-of-type:hover {
+    background: #c1121f;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 28px rgba(0,0,0,0.45);
+  }
+
+  /* ===== MOBILE RESPONSIVE ===== */
+  @media (max-width: 480px) {
+    .box {
+      padding: 24px;
+    }
+    .box h2 {
+      font-size: 22px;
+    }
+  }
+
+    </style>
+</head>
+<body>
+
+<div class="box">
+    <h2 style="text-align:center;">Profile</h2>
+    <input type="text" id="name" placeholder="Name">
+    <input type="email" id="email" placeholder="Email">
+    <input type="password" id="password" placeholder="Password">
+    <button onclick="updateProfile()">Update Profile</button>
+    <button onclick="logout()">Logout</button>
+</div>
+
+<script>
+    // Check if user is logged in
+    const loggedInUser = JSON.parse(localStorage.getItem("loggedInUser"));
+    if(!loggedInUser){
+      alert("Please login first!");
+      window.location.href = "index.html";
+    } else {
+      document.getElementById("name").value = loggedInUser.name;
+      document.getElementById("email").value = loggedInUser.email;
+      document.getElementById("password").value = loggedInUser.password;
+    }
+
+    function updateProfile(){
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value;
+
+      if(!name || !email || !password){
+        alert("All fields are required!");
+        return;
+      }
+
+      let users = JSON.parse(localStorage.getItem("users")) || [];
+      // Update user info in users array
+      users = users.map(u => {
+        if(u.email === loggedInUser.email){
+          return {name, email, password};
+        }
+        return u;
+      });
+      localStorage.setItem("users", JSON.stringify(users));
+
+      // Update loggedInUser
+      localStorage.setItem("loggedInUser", JSON.stringify({name, email, password}));
+      alert("Profile updated successfully!");
+    }
+
+    function logout(){
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+</script>
+
+</body>
+</html>
+

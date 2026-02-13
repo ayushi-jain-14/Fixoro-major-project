@@ -1,0 +1,278 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Complaint Status</title>
+
+    <style>
+        /* ===== GLOBAL ===== */
+        *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family:"Segoe UI","Poppins",sans-serif;
+        }
+
+        body{
+          min-height:100vh;
+          background:#f4f6f9;           /* TCS page background */
+          padding-top:64px;
+          color:#2c2c2c;
+        }
+
+        /* ===== HEADER ===== */
+        header{
+          position:fixed;
+          top:0;
+          left:0;
+          width:100%;
+          height:64px;
+          background:#00338d;           /* TCS blue */
+          display:flex;
+          justify-content:flex-end;
+          align-items:center;
+          padding:0 40px;
+          box-shadow:0 2px 6px rgba(0,0,0,.15);
+          z-index:100;
+        }
+
+        header a{
+          color:#ffffff;
+          text-decoration:none;
+          font-size:14px;
+          font-weight:500;
+        }
+
+        /* ===== MAIN ===== */
+        main{
+          padding:30px 40px;
+        }
+
+        /* ===== CONTAINER ===== */
+        .box{
+          background:#ffffff;
+          border:1px solid #dce1e7;
+          border-radius:6px;
+          padding:30px 35px;
+        }
+
+        /* ===== TITLE ===== */
+        h2{
+          font-size:22px;
+          font-weight:600;
+          color:#00338d;
+          margin-bottom:25px;
+        }
+
+        /* ===== GRID ===== */
+        #statusList{
+          display:grid;
+          grid-template-columns:repeat(auto-fit,minmax(340px,1fr));
+          gap:20px;
+        }
+
+        /* ===== COMPLAINT CARD ===== */
+        .complaint{
+          background:#ffffff;
+          border:1px solid #dce1e7;
+          border-left:5px solid #00338d;
+          border-radius:4px;
+          padding:18px 20px;
+          cursor:pointer;
+        }
+
+        .complaint:hover{
+          background:#f8faff;
+        }
+
+        .complaint.active{
+          border-color:#00338d;
+        }
+
+        /* ===== TEXT ===== */
+        p{
+          font-size:13px;
+          margin:6px 0;
+          color:#2c2c2c;
+        }
+
+        /* ===== STATUS BADGE ===== */
+        .status{
+          padding:4px 12px;
+          border-radius:12px;
+          font-size:11px;
+          font-weight:600;
+          color:#ffffff;
+        }
+
+        .Pending{
+          background:#f0ad4e;    /* Amber */
+        }
+
+        .InProgress{
+          background:#0275d8;    /* Corporate blue */
+        }
+
+        .Resolved{
+          background:#5cb85c;    /* Green */
+        }
+
+        /* ===== DETAILS ===== */
+        .details{
+          margin-top:12px;
+          display:none;
+        }
+
+        .complaint.active .details{
+          display:block;
+        }
+
+        /* ===== ATTACHMENTS ===== */
+        .attachments{
+          margin-top:10px;
+        }
+
+        .attachments img{
+          max-width:70px;
+          margin:4px;
+          border:1px solid #dce1e7;
+          border-radius:4px;
+          cursor:pointer;
+        }
+
+        .attachments img:hover{
+          border-color:#00338d;
+        }
+
+        /* ===== IMAGE MODAL ===== */
+        #imgModal{
+          position:fixed;
+          inset:0;
+          background:rgba(0,0,0,.7);
+          display:none;
+          align-items:center;
+          justify-content:center;
+          z-index:200;
+        }
+
+        #imgModal img{
+          max-width:85%;
+          max-height:85%;
+          background:#ffffff;
+          padding:10px;
+          border-radius:6px;
+        }
+
+        /* ===== BUTTON ===== */
+        .back-link{
+          display:inline-block;
+          margin-top:25px;
+          padding:10px 26px;
+          background:#00338d;
+          color:#ffffff;
+          text-decoration:none;
+          font-size:13px;
+          border-radius:4px;
+        }
+
+        .back-link:hover{
+          background:#002366;
+        }
+
+        /* ===== RESPONSIVE ===== */
+        @media(max-width:600px){
+          main{ padding:20px; }
+        }
+    </style>
+</head>
+
+<body>
+
+<header>
+    <a href="complaint.html">Raise Complaint</a>
+</header>
+
+<main>
+    <div class="box">
+        <h2>Complaint Status</h2>
+
+        <div id="statusList"></div>
+
+        <a href="complaint.html" class="back-link">Raise New Complaint</a>
+    </div>
+</main>
+
+
+<div id="imgModal" onclick="this.style.display='none'">
+    <img id="modalImg">
+</div>
+
+<script>
+
+    const loggedInUser = localStorage.getItem("loggedInUser");
+    if(!loggedInUser){
+      alert("Please login first!");
+      location.href="index.html";
+    }
+
+    const user = JSON.parse(loggedInUser);
+    const statusList = document.getElementById("statusList");
+
+    /* ===== FETCH COMPLAINTS ===== */
+    fetch(`http://localhost:9090/api/complaints/email/${encodeURIComponent(user.email)}`)
+    .then(res => res.json())
+    .then(data => {
+      data.forEach(c => {
+        const card = document.createElement("div");
+        card.className = "complaint";
+
+        const statusClass = c.status.replace(" ","");
+
+        card.innerHTML = `
+          <p><b>Complaint ID:</b> ${c.id}</p>
+          <p><b>Status:</b> <span class="status ${statusClass}">${c.status}</span></p>
+
+          <div class="details">
+            <p><b>Date:</b> ${c.date}</p>
+            <p><b>Name:</b> ${c.name}</p>
+            <p><b>Department:</b> ${c.department}</p>
+            <p><b>Category:</b> ${c.category}</p>
+            <p><b>Priority:</b> ${c.priority}</p>
+            <p><b>Location:</b> ${c.location}</p>
+            <p><b>Issue:</b> ${c.issue}</p>
+          </div>
+        `;
+
+        card.onclick = () => card.classList.toggle("active");
+
+        if(c.attachments?.length){
+          const a = document.createElement("div");
+          a.className = "attachments";
+
+          c.attachments.forEach(f => {
+            const img = document.createElement("img");
+            img.src = f.data;
+            img.onclick = (e) => {
+              e.stopPropagation();
+              modalImg.src = f.data;
+              imgModal.style.display = "flex";
+            };
+            a.appendChild(img);
+          });
+
+          card.querySelector(".details").appendChild(a);
+        }
+
+        statusList.appendChild(card);
+      });
+    })
+    .catch(() => {
+      statusList.innerHTML = "<p>Error loading complaints</p>";
+    });
+</script>
+
+</body>
+</html>
+
+

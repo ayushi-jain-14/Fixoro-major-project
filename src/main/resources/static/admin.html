@@ -1,0 +1,419 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard</title>
+    <style>
+        /* ===== RESET ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+    font-family: "Segoe UI", Arial, sans-serif;
+  }
+
+  /* ===== BODY ===== */
+  body {
+    min-height: 100vh;
+    background: linear-gradient(135deg, #141e30, #243b55);
+    color: #fff;
+    padding: 30px 15px;
+  }
+
+  /* ===== HEADING ===== */
+  h2 {
+    text-align: center;
+    font-size: 32px;
+    margin-bottom: 25px;
+    letter-spacing: 1px;
+    text-shadow: 0 6px 18px rgba(0, 0, 0, 0.6);
+  }
+
+  /* ===== LOGOUT BUTTON ===== */
+  .logout-btn {
+    position: fixed;
+    top: 18px;
+    right: 25px;
+    background: linear-gradient(135deg, #ff416c, #ff4b2b);
+    color: #fff;
+    border: none;
+    padding: 10px 20px;
+    border-radius: 30px;
+    cursor: pointer;
+    font-weight: 600;
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.5);
+    transition: 0.3s;
+  }
+
+  .logout-btn:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 14px 35px rgba(0, 0, 0, 0.7);
+  }
+
+  /* ===== FILTERS & BULK ACTIONS ===== */
+  .filters,
+  .bulk-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    justify-content: center;
+    margin-bottom: 18px;
+  }
+
+  .filters input,
+  .filters select,
+  .bulk-actions select,
+  .bulk-actions button {
+    padding: 8px 12px;
+    border-radius: 8px;
+    border: none;
+    outline: none;
+    font-size: 14px;
+  }
+
+  .filters input,
+  .filters select,
+  .bulk-actions select {
+    background: #ffffff;
+  }
+
+  .bulk-actions button {
+    background: linear-gradient(135deg, #36d1dc, #5b86e5);
+    color: #fff;
+    font-weight: 600;
+    cursor: pointer;
+    transition: 0.3s;
+  }
+
+  .bulk-actions button:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.4);
+  }
+
+  /* ===== MAIN BOX ===== */
+  .box {
+    background: rgba(255, 255, 255, 0.15);
+    backdrop-filter: blur(14px);
+    border-radius: 18px;
+    padding: 20px;
+    max-width: 1300px;
+    margin: auto;
+    overflow-x: auto;
+    box-shadow: 0 20px 45px rgba(0, 0, 0, 0.45);
+    animation: fadeUp 0.7s ease;
+  }
+
+  /* ===== TABLE ===== */
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: #fff;
+    color: #333;
+    border-radius: 12px;
+    overflow: hidden;
+  }
+
+  th,
+  td {
+    padding: 10px;
+    text-align: center;
+    font-size: 13.5px;
+  }
+
+  th {
+    background: linear-gradient(135deg, #43cea2, #185a9d);
+    color: #fff;
+    position: sticky;
+    top: 0;
+    z-index: 1;
+  }
+
+  tr {
+    transition: 0.3s;
+  }
+
+  tr:hover {
+    background: #f2f7ff;
+  }
+
+  /* ===== INPUTS INSIDE TABLE ===== */
+  input,
+  select,
+  textarea {
+    width: 95%;
+    padding: 6px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    font-size: 13px;
+  }
+
+  input:focus,
+  select:focus,
+  textarea:focus {
+    outline: none;
+    border-color: #2575fc;
+    box-shadow: 0 0 0 2px rgba(37, 117, 252, 0.3);
+  }
+
+  /* ===== ATTACHMENTS ===== */
+  .attachments img {
+    width: 55px;
+    height: 55px;
+    object-fit: cover;
+    margin: 4px;
+    border-radius: 6px;
+    border: 1px solid #ccc;
+    cursor: pointer;
+    transition: transform 0.3s, box-shadow 0.3s;
+  }
+
+  .attachments img:hover {
+    transform: scale(3);
+    position: relative;
+    z-index: 50;
+    box-shadow: 0 10px 25px rgba(0, 0, 0, 0.6);
+  }
+
+  .attachments a {
+    display: block;
+    color: #2575fc;
+    text-decoration: underline;
+    font-weight: 500;
+    margin: 3px 0;
+  }
+
+  /* ===== CHECKBOX ===== */
+  input[type="checkbox"] {
+    transform: scale(1.1);
+    cursor: pointer;
+  }
+
+  /* ===== ANIMATION ===== */
+  @keyframes fadeUp {
+    from {
+      opacity: 0;
+      transform: translateY(20px);
+    }
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+
+  /* ===== RESPONSIVE ===== */
+  @media (max-width: 768px) {
+    h2 {
+      font-size: 26px;
+    }
+
+    th,
+    td {
+      font-size: 12px;
+    }
+  }
+
+    </style>
+</head>
+
+<body>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+<h2>Admin Dashboard</h2>
+
+<!-- Filters -->
+<div class="filters">
+    <input type="text" id="searchInput" placeholder="Search by Name or Issue">
+    <select id="filterStatus">
+        <option value="">-- Filter by Status --</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+    <select id="filterDepartment">
+        <option value="">-- Filter by Department --</option>
+        <option value="IT">IT</option>
+        <option value="Administration">Administration</option>
+        <option value="Maintenance">Maintenance</option>
+    </select>
+    <select id="sortBy">
+        <option value="">-- Sort By --</option>
+        <option value="date">Date</option>
+        <option value="priority">Priority</option>
+    </select>
+</div>
+
+<!-- Bulk Actions -->
+<div class="bulk-actions">
+    <select id="bulkStatus">
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+        <option value="Resolved">Resolved</option>
+    </select>
+    <button onclick="bulkUpdateStatus()">Update Status for Selected</button>
+    <button onclick="deleteSelected()">Delete Selected</button>
+    <button onclick="exportCSV()">Export CSV</button>
+</div>
+
+<div class="box">
+    <table>
+        <thead>
+        <tr>
+            <th>Select</th>
+            <th>ID</th>
+            <th>Date</th>
+            <th>Name</th>
+            <th>Department</th>
+            <th>Category</th>
+            <th>Priority</th>
+            <th>Location</th>
+            <th>Issue</th>
+            <th>Status</th>
+            <th>Assign Staff</th>
+            <th>Comments</th>
+            <th>Attachments</th>
+        </tr>
+        </thead>
+        <tbody id="adminTable"></tbody>
+    </table>
+</div>
+
+<script>
+    // 🔐 Security
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if (!user || user.role !== "admin") {
+      alert("Unauthorized access!");
+      window.location.href = "index.html";
+    }
+
+    // 🚪 Logout
+    function logout() {
+      localStorage.removeItem("loggedInUser");
+      window.location.href = "index.html";
+    }
+
+    // 🗂 Complaints
+    fetch("http://localhost:9090/api/complaints")
+      .then(res => res.json())
+      .then(data => {
+        complaints = data;
+        renderAdmin();
+      });
+
+    const adminTable = document.getElementById("adminTable");
+    const searchInput = document.getElementById("searchInput");
+    const filterStatus = document.getElementById("filterStatus");
+    const filterDepartment = document.getElementById("filterDepartment");
+    const sortBy = document.getElementById("sortBy");
+
+    function renderAdmin() {
+      adminTable.innerHTML = "";
+      let filtered = [...complaints];
+
+      // Filters
+      if (filterStatus.value) filtered = filtered.filter(c => c.status === filterStatus.value);
+      if (filterDepartment.value) filtered = filtered.filter(c => c.department === filterDepartment.value);
+      const search = searchInput.value.toLowerCase();
+      if (search) filtered = filtered.filter(c => c.name.toLowerCase().includes(search) || c.issue.toLowerCase().includes(search));
+
+      // Sort
+      if (sortBy.value === "date") filtered.sort((a, b) => new Date(b.date) - new Date(a.date));
+      if (sortBy.value === "priority") {
+        const order = { "High": 3, "Medium": 2, "Low": 1 };
+        filtered.sort((a, b) => (order[b.priority] || 0) - (order[a.priority] || 0));
+      }
+
+      filtered.forEach((c, i) => {
+        const row = document.createElement("tr");
+        row.innerHTML = `
+      <td><input type="checkbox" class="selectComplaint" data-index="${i}"></td>
+      <td>${c.id}</td>
+      <td>${c.date}</td>
+      <td>${c.name}</td>
+      <td>${c.department}</td>
+      <td>${c.category || '-'}</td>
+      <td>${c.priority || '-'}</td>
+      <td>${c.location || '-'}</td>
+      <td>${c.issue}</td>
+      <td>
+        <select onchange="updateStatus(${i}, this.value)">
+          <option value="Pending" ${c.status === "Pending" ? "selected" : ""}>Pending</option>
+          <option value="In Progress" ${c.status === "In Progress" ? "selected" : ""}>In Progress</option>
+          <option value="Resolved" ${c.status === "Resolved" ? "selected" : ""}>Resolved</option>
+        </select>
+      </td>
+      <td><input type="text" placeholder="Assign Staff" onchange="assignStaff(${i}, this.value)" value="${c.assignedStaff || ''}"></td>
+      <td><textarea placeholder="Add comment" onchange="addComment(${i}, this.value)">${c.comments || ''}</textarea></td>
+      <td>${c.attachments && c.attachments.length > 0 ? c.attachments.map(f => f.name.endsWith(".pdf") ? `<a href="${f.data}" target="_blank">${f.name}</a>` : `<img src="${f.data}" alt="${f.name}">`).join('') : '-'}</td>
+    `;
+        adminTable.appendChild(row);
+      });
+    }
+
+    // ✅ Functions
+    function updateStatus(index, value) {
+      complaints[index].status = value;
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+      renderAdmin();
+    }
+    function assignStaff(index, staff) {
+      complaints[index].assignedStaff = staff;
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+    }
+    function addComment(index, comment) {
+      complaints[index].comments = comment;
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+    }
+
+    // Bulk Update
+    function bulkUpdateStatus() {
+      const checkboxes = document.querySelectorAll(".selectComplaint:checked");
+      const status = document.getElementById("bulkStatus").value;
+      checkboxes.forEach(cb => {
+        const index = cb.dataset.index;
+        complaints[index].status = status;
+      });
+      localStorage.setItem("complaints", JSON.stringify(complaints));
+      renderAdmin();
+    }
+
+    // Delete Selected
+    function deleteSelected() {
+      const checkboxes = document.querySelectorAll(".selectComplaint:checked");
+      if (checkboxes.length === 0) return alert("Select at least one complaint!");
+      if (confirm("Are you sure you want to delete selected complaints?")) {
+        const indexes = Array.from(checkboxes).map(cb => Number(cb.dataset.index));
+        complaints = complaints.filter((_, i) => !indexes.includes(i));
+        localStorage.setItem("complaints", JSON.stringify(complaints));
+        renderAdmin();
+      }
+    }
+
+    // Export CSV
+    function exportCSV() {
+      const headers = ["ID", "Date", "Name", "Department", "Category", "Priority", "Location", "Issue", "Status", "Assigned Staff", "Comments"];
+      const rows = complaints.map(c => [c.id, c.date, c.name, c.department, c.category || "", c.priority || "", c.location || "", c.issue, c.status, c.assignedStaff || "", c.comments || ""]);
+      let csvContent = "data:text/csv;charset=utf-8," + [headers.join(","), ...rows.map(r => r.join(","))].join("\n");
+      const encodedUri = encodeURI(csvContent);
+      const link = document.createElement("a");
+      link.setAttribute("href", encodedUri);
+      link.setAttribute("download", "complaints.csv");
+      document.body.appendChild(link);
+      link.click();
+      document.body.removeChild(link);
+    }
+
+    // Event Listeners
+    searchInput.addEventListener("input", renderAdmin);
+    filterStatus.addEventListener("change", renderAdmin);
+    filterDepartment.addEventListener("change", renderAdmin);
+    sortBy.addEventListener("change", renderAdmin);
+
+    // Initial Render
+    renderAdmin();
+</script>
+
+</body>
+
+</html>

@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Staff Dashboard</title>
+
+    <style>
+
+        *{
+          margin:0;
+          padding:0;
+          box-sizing:border-box;
+          font-family:"Segoe UI", Arial, sans-serif;
+        }
+
+        body{
+          min-height:100vh;
+          background: linear-gradient(135deg, #0f2027, #203a43, #2c5364);
+          color:#fff;
+          padding:40px 20px;
+          display:flex;
+          flex-direction:column;
+          align-items:center;
+        }
+
+        h2{
+          margin-bottom:20px;
+          font-size:30px;
+          letter-spacing:1px;
+        }
+
+        .controls{
+          width:95%;
+          max-width:1000px;
+          display:flex;
+          gap:12px;
+          margin-bottom:18px;
+        }
+
+        .controls input,
+        .controls select{
+          flex:1;
+          padding:10px 14px;
+          border-radius:25px;
+          border:none;
+          outline:none;
+        }
+
+        .logout-btn{
+          position:fixed;
+          top:20px;
+          right:25px;
+          background: linear-gradient(135deg,#ff416c,#ff4b2b);
+          color:#fff;
+          padding:10px 18px;
+          border:none;
+          border-radius:25px;
+          cursor:pointer;
+          font-weight:600;
+        }
+
+        .box{
+          width:95%;
+          max-width:1000px;
+          background: rgba(255,255,255,0.15);
+          backdrop-filter: blur(12px);
+          border-radius:18px;
+          padding:25px;
+          box-shadow:0 20px 45px rgba(0,0,0,0.4);
+        }
+
+        /* ===== COMPLAINT CARD ===== */
+        .complaint{
+          background:#fff;
+          color:#333;
+          padding:18px;
+          border-radius:14px;
+          margin-bottom:18px;
+          border-left:6px solid orange;
+          transition:.35s;
+        }
+
+        .complaint.pending{ border-left-color:#ff9800; }
+        .complaint.progress{ border-left-color:#2196f3; }
+        .complaint.resolved{ border-left-color:#4caf50; }
+
+        .complaint:hover{
+          transform:translateY(-6px);
+          box-shadow:0 15px 35px rgba(0,0,0,0.25);
+        }
+
+        select{
+          width:100%;
+          padding:10px;
+          margin-top:8px;
+          border-radius:8px;
+        }
+
+        .toast{
+          position:fixed;
+          bottom:25px;
+          right:25px;
+          background:#4caf50;
+          color:#fff;
+          padding:14px 20px;
+          border-radius:12px;
+          opacity:0;
+          transform:translateY(20px);
+          transition:.4s;
+        }
+        .toast.show{
+          opacity:1;
+          transform:translateY(0);
+        }
+
+        .loading{
+          height:90px;
+          border-radius:14px;
+          background:linear-gradient(90deg,#eee,#ddd,#eee);
+          animation:shimmer 1.3s infinite;
+          margin-bottom:15px;
+        }
+        @keyframes shimmer{
+          0%{background-position:-200px}
+          100%{background-position:200px}
+        }
+    </style>
+</head>
+
+<body>
+
+<button class="logout-btn" onclick="logout()">Logout</button>
+<h2>Staff Dashboard</h2>
+
+<div class="controls">
+    <input type="text" id="search" placeholder="Search complaints...">
+    <select id="filter">
+        <option value="all">All</option>
+        <option value="Pending">Pending</option>
+        <option value="In Progress">In Progress</option>
+    </select>
+</div>
+
+<div id="staffList" class="box"></div>
+
+<div id="toast" class="toast">Status Updated</div>
+
+<script>
+    const API = "http://localhost:9090/api/complaints";
+    const staffList = document.getElementById("staffList");
+    const searchInput = document.getElementById("search");
+    const filterSelect = document.getElementById("filter");
+    const toast = document.getElementById("toast");
+
+    // Security
+    const user = JSON.parse(localStorage.getItem("loggedInUser"));
+    if(!user || user.role!=="staff") location.href="index.html";
+
+    function logout(){
+      localStorage.removeItem("loggedInUser");
+      location.href="index.html";
+    }
+
+    let allComplaints = [];
+
+    function showToast(msg){
+      toast.textContent = msg;
+      toast.classList.add("show");
+      setTimeout(()=>toast.classList.remove("show"),2000);
+    }
+
+
+    async function loadComplaints(){
+      staffList.innerHTML = `
+        <div class="loading"></div>
+        <div class="loading"></div>
+      `;
+
+      const res = await fetch(API);
+      allComplaints = await res.json();
+      render();
+    }
+
+    function render(){
+      const search = searchInput.value.toLowerCase();
+      const filter = filterSelect.value;
+
+      staffList.innerHTML="";
+
+      allComplaints.forEach(c=>{
+        if(c.status==="Resolved") return;
+        if(filter!=="all" && c.status!==filter) return;
+        if(!(`${c.name} ${c.issue} ${c.id}`.toLowerCase().includes(search))) return;
+
+        const div = document.createElement("div");
+        div.className = `complaint ${
+          c.status==="Pending"?"pending":
+          c.status==="In Progress"?"progress":""
+        }`;
+
+        div.innerHTML = `
+          <p><b>ID:</b> ${c.id}</p>
+          <p><b>Name:</b> ${c.name}</p>
+          <p><b>Issue:</b> ${c.issue}</p>
+
+          <label>Status</label>
+          <select onchange="updateStatus(${c.id}, this.value)">
+            <option ${c.status==="Pending"?"selected":""}>Pending</option>
+            <option ${c.status==="In Progress"?"selected":""}>In Progress</option>
+            <option ${c.status==="Resolved"?"selected":""}>Resolved</option>
+          </select>
+        `;
+        staffList.appendChild(div);
+      });
+    }
+
+    async function updateStatus(id,status){
+      await fetch(`${API}/${id}/status?status=${status}`,{method:"PUT"});
+      showToast("Complaint status updated");
+      loadComplaints();
+    }
+
+    searchInput.oninput = render;
+    filterSelect.onchange = render;
+
+    loadComplaints();
+</script>
+</body>
+</html>
+
